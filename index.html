@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>For Pyangggg</title>
+<style>
+    /* Reset and Core Styles */
+    * { 
+        margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; 
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    }
+
+    body { 
+        background-color: #fff0f5; 
+        background-image: radial-gradient(circle at 15% 25%, #ffb6c1 0%, transparent 40%),
+                          radial-gradient(circle at 85% 75%, #ff69b4 0%, transparent 45%);
+        background-attachment: fixed;
+        color: #444; 
+        overflow: hidden; 
+        height: 100dvh;
+        width: 100vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Welcome Screen */
+    #start-screen {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: #fff0f5;
+        z-index: 100; 
+        transition: opacity 0.4s ease;
+    }
+    
+    .start-card {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    button {
+        padding: 16px 36px; font-size: 1.2rem; font-weight: 600; background: #ff5f93; color: white;
+        border: none; border-radius: 50px; cursor: pointer; 
+        box-shadow: 0 6px 15px rgba(255, 95, 147, 0.3);
+        transition: transform 0.1s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    button:active {
+        transform: scale(0.95);
+    }
+    
+    /* Main Stacked Container */
+    .container { 
+        position: relative;
+        width: 100vw; 
+        height: 100dvh; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0; 
+        transition: opacity 0.5s ease; 
+        pointer-events: none;
+        z-index: 2;
+        padding: 16px;
+    }
+
+    /* Slides are stacked on top of each other */
+    .slide { 
+        position: absolute;
+        width: 100%;
+        max-width: 480px;
+        display: none; 
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Only the active slide shows up */
+    .slide.active {
+        display: flex;
+        z-index: 5;
+    }
+    
+    .card {
+        width: 100%; 
+        max-height: 75vh; 
+        background: rgb(255, 255, 255);
+        border-radius: 28px; 
+        padding: 28px 24px; 
+        overflow-y: auto; 
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 0 15px rgba(255, 95, 147, 0.15);
+        opacity: 0;
+        transform: scale(0.95);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .slide.active .card {
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+    .emoji { text-align: center; font-size: 2.8rem; margin-bottom: 12px; }
+    h1 { text-align: center; color: #ff5f93; margin-bottom: 16px; font-size: 1.65rem; font-weight: 700; }
+    p { line-height: 1.55; margin-bottom: 14px; font-size: 1rem; text-align: center; color: #444; }
+    
+    /* The Next Arrow Button */
+    .next-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 52px; height: 52px; margin-top: 18px;
+        background: #ff5f93; color: white; border: none; border-radius: 50%; 
+        font-size: 1.4rem; font-weight: 600; cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 95, 147, 0.3);
+        transition: transform 0.1s ease;
+        flex-shrink: 0;
+    }
+    
+    .next-btn:active {
+        transform: scale(0.92);
+    }
+    
+    .wave-btn {
+        display: block; width: 100%; padding: 14px; margin-top: 18px;
+        background: #ff5f93; color: white; border: none; border-radius: 16px; 
+        font-size: 1.15rem; font-weight: 600; cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Carousel Dots */
+    .pagination-dots {
+        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+        display: none; gap: 8px; z-index: 10; pointer-events: none;
+    }
+    .dot {
+        width: 8px; height: 8px; background: rgba(255, 95, 147, 0.3);
+        border-radius: 50%; transition: all 0.3s ease;
+    }
+    .dot.active {
+        width: 24px; background: #ff5f93; border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bg-music" src="Song.mp3" loop></audio>
+
+<div id="start-screen">
+    <div class="start-card">
+        <h1 style="margin-bottom: 24px; font-size: 2.2rem;">I made this for you. ✨</h1>
+        <button onclick="start()">Start Reading</button>
+    </div>
+</div>
+
+<div class="pagination-dots" id="pagination">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<div class="container" id="container">
+    <section class="slide active"><div class="card"><div class="emoji">😊</div><h1>Hello Pyanggg</h1><p>The past few weeks have been really fun just hanging out and playing games with you.</p><p>You're honestly the only girl I play with. People think I'm serious 24/7 because of my resting face 😂 but you genuinely make my ordinary days a lot better.</p><button class="next-btn" onclick="nextSlide()">➔</button></div></section>
+    
+    <section class="slide"><div class="card"><div class="emoji">🌷</div><h1>Topic</h1><p>The "God of Annoyance" has finally decided to chill. 💀</p><p>My bad if I've been extra childish or annoying lately. Thank you for putting up with my crazy self instead of blocking me.</p><button class="next-btn" onclick="nextSlide()">➔</button></div></section>
+    
+    <section class="slide">
+        <div class="card">
+            <div class="emoji">🤍</div>
+            <h1>Confession</h1>
+            <p><strong>I like you.</strong></p>
+            <p>I've wanted to tell you this for a long time, I just didn't have the courage to do it. Well, at least before I leave, I finally said what's been bothering me. 😅</p>
+            <p>I'm so happy I've met a cute friend like you, and I'm glad you watch all my reels even though some of them are pure nonsense.</p>
+            <p>No pressure at all, I don't expect anything. I just didn't want to regret staying quiet.</p>
+            <button class="next-btn" onclick="nextSlide()">➔</button>
+        </div>
+    </section>
+    
+    <section class="slide">
+        <div class="card">
+            <div class="emoji">💐</div>
+            <h1>Achievement</h1>
+            <p>I'm really proud of everything you've achieved so far. Also, I'm genuinely so glad to hear that you have great friends around you!</p>
+            <p>Please don't ever doubt yourself. Keep moving forward and show everyone that you've got both the beauty and the brains. ✨</p>
+            <button class="next-btn" onclick="nextSlide()">➔</button>
+        </div>
+    </section>
+    
+    <section class="slide">
+        <div class="card">
+            <div class="emoji">🧠</div>
+            <h1>Taking a Step Back</h1>
+            <p>To answer your question on your IG notes... yes, it was literally about you this whole time. you didn't even realize 💀😂</p>
+            <p>Anyway, I'm still leaving the app for a bit to take a break, clear my headspace, and break some bad scrolling habits.</p>
+            <p style="margin-bottom: 10px;"><strong>Code → Heal → Sleep → Repeat</strong></p>
+            <p>This isn't because of you at all—you've been a total bright spot in this. Wave back to send some good energy before I log off? 🤍</p>
+            <button class="wave-btn" id="btn" onclick="sendWave()">Wave Back 👋</button>
+        </div>
+    </section>
+</div>
+
+<script>
+let currentIdx = 0;
+const container = document.getElementById('container');
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+
+function start() {
+    const screen = document.getElementById('start-screen');
+    const pagination = document.getElementById('pagination');
+    const music = document.getElementById('bg-music');
+    
+    if (music) {
+        music.volume = 0.4; 
+        music.play().catch(err => console.log("Audio playback check:", err));
+    }
+    
+    screen.style.opacity = '0';
+    setTimeout(() => {
+        screen.style.display = 'none';
+        container.style.opacity = '1';
+        container.style.pointerEvents = 'all';
+        pagination.style.display = 'flex';
+    }, 400);
+}
+
+function nextSlide() {
+    if (currentIdx >= slides.length - 1) return; // Block out of bounds click
+    
+    slides[currentIdx].classList.remove('active');
+    currentIdx++;
+    slides[currentIdx].classList.add('active');
+    
+    dots.forEach((dot, idx) => {
+        if (idx === currentIdx) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+}
+
+function sendWave() {
+    const btn = document.getElementById('btn');
+    const music = document.getElementById('bg-music');
+    const webhookURL = 'PASTE_YOUR_WEBHOOK_URL_HERE'; 
+    
+    // Stop the song instantly
+    if (music) {
+        music.pause();
+    }
+    
+    btn.innerText = "Sending... 🚀";
+    btn.disabled = true;
+    
+    if (webhookURL === 'PASTE_YOUR_WEBHOOK_URL_HERE') {
+        setTimeout(() => {
+            btn.innerText = "Sent! ✨";
+            btn.style.backgroundColor = "#4CAF50"; 
+        }, 1000);
+        return;
+    }
+    
+    fetch(webhookURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            content: "🚨 PYANGGG WAVED BACK! REPEAT: TARGET IS WAVING BACK! 🚨" 
+        })
+    })
+    .then(() => {
+        btn.innerText = "Sent! ✨";
+        btn.style.backgroundColor = "#4CAF50"; 
+    })
+    .catch(() => {
+        btn.innerText = "Sent! ✨";
+        btn.style.backgroundColor = "#4CAF50";
+    });
+}
+</script>
+
+</body>
+</html>
